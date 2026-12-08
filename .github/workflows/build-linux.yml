@@ -2,6 +2,11 @@ name: Build Linux
 
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: '版本号，例如 3.3.0；留空则沿用 package.json'
+        required: false
+        default: ''
   workflow_call:
     inputs:
       version:
@@ -11,6 +16,10 @@ on:
 
 permissions:
   contents: read
+
+# workflow_call 不继承调用方 env，后端地址必须在每个平台 workflow 内单独注入。
+env:
+  ZTOOLS_OFFICIAL_SYNC_SERVER_URL: ${{ vars.ZTOOLS_SERVER_URL || 'https://i.kwik.run' }}
 
 jobs:
   build:
@@ -28,40 +37,17 @@ jobs:
             deb_arch: arm64
 
     steps:
+      # 本地 action 位于本仓库，必须先检出仓库，GitHub 才能加载其 action.yml。
       - name: Check out git repository
         uses: actions/checkout@v4
 
-      - name: Set package version
-        if: inputs.version != ''
-        env:
-          RELEASE_VERSION: ${{ inputs.version }}
-        run: |
-          node -e "const fs=require('fs'); const pkg=JSON.parse(fs.readFileSync('package.json','utf8')); pkg.version=process.env.RELEASE_VERSION.replace(/^v/,''); fs.writeFileSync('package.json', JSON.stringify(pkg,null,2)+'\n');"
-
-      - name: Install pnpm
-        uses: pnpm/action-setup@v2
+      - name: Setup build environment
+        uses: ./.github/actions/setup-build
         with:
-          version: 10.33.0
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.10'
-
-      - name: Install Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: 'pnpm'
-
-      - name: Install plugin dependencies
-        working-directory: internal-plugins/setting
-        run: pnpm install --frozen-lockfile --ignore-workspace
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+          version: ${{ inputs.version }}
 
       - name: Build and package
+        shell: bash
         env:
           LINUX_ARCH: ${{ matrix.arch }}
         run: pnpm run build:linux deb tar.gz --"$LINUX_ARCH" --publish never

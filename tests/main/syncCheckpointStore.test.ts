@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { SyncCheckpointStore } from '../../src/main/core/sync/syncCheckpointStore'
-import { LEGACY_OFFICIAL_SYNC_SERVER_URLS } from '../../src/shared/syncServerUrl'
+import {
+  LEGACY_OFFICIAL_SYNC_SERVER_URLS,
+  OFFICIAL_SYNC_SERVER_URL
+} from '../../src/shared/syncServerUrl'
+
+// checkpoint 用 HTTP 形式作为键，官方同步地址统一从常量派生，避免域名变更后测试失真。
+const OFFICIAL_HTTP_URL = `${OFFICIAL_SYNC_SERVER_URL.replace('wss:', 'https:').replace('ws:', 'http:')}/`
 
 describe('SyncCheckpointStore server isolation', () => {
   it('keeps the historical key for the official service', () => {
@@ -9,11 +15,11 @@ describe('SyncCheckpointStore server isolation', () => {
     const legacyServerUrl = `${LEGACY_OFFICIAL_SYNC_SERVER_URLS[0].replace('wss:', 'https:')}/`
 
     const checkpoint = store.commitPull(store.load('same-user', 'same-device', legacyServerUrl), 42)
-    const migratedCheckpoint = store.load('same-user', 'same-device', 'https://z-tools.top/')
+    const migratedCheckpoint = store.load('same-user', 'same-device', OFFICIAL_HTTP_URL)
 
     expect(checkpoint.serverUrl).toBe(legacyServerUrl)
     expect(migratedCheckpoint.remotePullSeq).toBe(42)
-    expect(migratedCheckpoint.serverUrl).toBe('https://z-tools.top/')
+    expect(migratedCheckpoint.serverUrl).toBe(OFFICIAL_HTTP_URL)
     expect(meta.has('_sync_checkpoint:same-user:same-device')).toBe(true)
   })
 
@@ -27,7 +33,7 @@ describe('SyncCheckpointStore server isolation', () => {
       18
     )
     expect(store.load('same-user', 'same-device', 'https://two.example.com').remotePullSeq).toBe(0)
-    expect(store.load('same-user', 'same-device', 'wss://z-tools.top').remotePullSeq).toBe(0)
+    expect(store.load('same-user', 'same-device', OFFICIAL_SYNC_SERVER_URL).remotePullSeq).toBe(0)
   })
 })
 

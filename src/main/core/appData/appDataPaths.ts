@@ -27,10 +27,10 @@ export interface ZToolsDataLayout {
 }
 
 /**
- * 获取 ZTools 数据根目录，测试进程可通过显式配置隔离真实用户数据。
+ * 获取 Kwik 数据根目录，测试进程可通过显式配置隔离真实用户数据。
  *
  * @param options 数据目录解析选项。
- * @returns ZTools 数据根目录绝对路径。
+ * @returns Kwik 数据根目录绝对路径。
  */
 export function getZToolsRoot(options: AppDataPathOptions = {}): string {
   return (
@@ -163,13 +163,13 @@ function getDefaultLegacyUserDataPath(options: AppDataPathOptions): string {
   }
 
   if (process.platform === 'darwin') {
-    return path.join(options.homeDir || os.homedir(), 'Library', 'Application Support', 'ZTools')
+    return path.join(options.homeDir || os.homedir(), 'Library', 'Application Support', 'Kwik')
   }
   if (process.platform === 'win32') {
     return path.join(
       process.env.APPDATA || path.join(options.homeDir || os.homedir(), 'AppData', 'Roaming'),
-      'ZTools'
+      'Kwik'
     )
   }
-  return path.join(options.homeDir || os.homedir(), '.config', 'ZTools')
+  return path.join(options.homeDir || os.homedir(), '.config', 'Kwik')
 }

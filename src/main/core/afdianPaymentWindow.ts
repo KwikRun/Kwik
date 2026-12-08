@@ -633,7 +633,7 @@ function ensurePaymentIPC(): void {
 }
 
 /**
- * 加载 ZTools 自定义支付页面。
+ * 加载 Kwik 自定义支付页面。
  * @param window 自定义支付 BrowserWindow。
  * @returns 页面加载完成后的 Promise。
  */
@@ -646,7 +646,7 @@ async function loadPaymentUI(window: BrowserWindow): Promise<void> {
 }
 
 /**
- * 复用持久化爱发电会话，显示 ZTools 自定义收银台并在后台加载真实支付页。
+ * 复用持久化爱发电会话，显示 Kwik 自定义收银台并在后台加载真实支付页。
  * @param key 业务订单唯一标识，AI 与插件不能互相关闭窗口。
  * @param url 服务端签发的收银台地址。
  * @param title 窗口名称和商品名称来源。

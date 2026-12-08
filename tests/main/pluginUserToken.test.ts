@@ -27,6 +27,7 @@ vi.mock('../../src/main/api/plugin/pluginApiDispatcher', () => ({
 }))
 
 import { PluginUserAPI } from '../../src/main/api/plugin/user'
+import { OFFICIAL_SERVER_HTTP_URL } from '../../src/shared/syncServerUrl'
 
 describe('plugin getUserTempToken API', () => {
   beforeEach(() => {
@@ -38,7 +39,7 @@ describe('plugin getUserTempToken API', () => {
   it('identifies the caller and caches a valid temporary token', async () => {
     const expiresAt = Date.now() + 5 * 60_000
     mocks.loadOfficialAccountSession.mockResolvedValue({
-      serverUrl: 'wss://z-tools.top',
+      serverUrl: OFFICIAL_SERVER_HTTP_URL,
       username: 'zing',
       token: 'account-token',
       refreshToken: 'refresh-token'
@@ -66,7 +67,7 @@ describe('plugin getUserTempToken API', () => {
 
     expect(mocks.httpRequest).toHaveBeenCalledTimes(1)
     const [url, options] = mocks.httpRequest.mock.calls[0]
-    expect(url).toBe('https://z-tools.top/api/auth/plugin-token')
+    expect(url).toBe(`${OFFICIAL_SERVER_HTTP_URL}/api/auth/plugin-token`)
     expect(options.headers.Authorization).toBe('Bearer account-token')
     expect(JSON.parse(options.body)).toEqual({
       pluginId: 'quick-translate',
@@ -78,7 +79,7 @@ describe('plugin getUserTempToken API', () => {
   it('refreshes an expired account token and retries once', async () => {
     const expiresAt = Date.now() + 5 * 60_000
     mocks.loadOfficialAccountSession.mockResolvedValue({
-      serverUrl: 'wss://z-tools.top',
+      serverUrl: OFFICIAL_SERVER_HTTP_URL,
       username: 'zing',
       token: 'expired-account-token',
       refreshToken: 'refresh-token'
@@ -92,7 +93,7 @@ describe('plugin getUserTempToken API', () => {
     mocks.refreshOfficialAccountTokens.mockResolvedValue({
       status: 'refreshed',
       session: {
-        serverUrl: 'wss://z-tools.top',
+        serverUrl: OFFICIAL_SERVER_HTTP_URL,
         username: 'zing',
         token: 'new-account-token',
         refreshToken: 'new-refresh-token'
@@ -123,7 +124,7 @@ describe('plugin getUserTempToken API', () => {
     const loggedOutApi = new PluginUserAPI()
     loggedOutApi.init({ getPluginManifestNameByWebContents: () => 'quick-translate' } as any)
     handler = mocks.registerPluginApiServices.mock.calls[0][0].getUserTempToken
-    await expect(handler({ sender: {} })).rejects.toThrow('请先登录 ZTools 账号')
+    await expect(handler({ sender: {} })).rejects.toThrow('请先登录 Kwik 账号')
     expect(mocks.httpRequest).not.toHaveBeenCalled()
   })
 })

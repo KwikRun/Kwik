@@ -152,7 +152,7 @@ export class SettingsAPI extends MainWindowClient {
 
   /**
    * 使用 Electron 标准后端注册快捷键。
-   * @param shortcut ZTools 内部格式的快捷键字符串。
+   * @param shortcut Kwik 内部格式的快捷键字符串。
    * @param target 快捷键对应的目标指令。
    * @param preparation 注册时生成的目标预处理信息。
    * @returns 是否注册成功。
@@ -185,7 +185,7 @@ export class SettingsAPI extends MainWindowClient {
 
   /**
    * 统一清理一个全局快捷键的运行时注册状态。
-   * @param shortcut ZTools 内部格式的快捷键字符串。
+   * @param shortcut Kwik 内部格式的快捷键字符串。
    * @returns 无返回值。
    */
   private unregisterGlobalShortcutBackend(shortcut: string): void {
@@ -454,9 +454,9 @@ export class SettingsAPI extends MainWindowClient {
       const desktopEntry = [
         '[Desktop Entry]',
         'Type=Application',
-        'Name=ZTools',
-        'Comment=ZTools',
-        // ZTools 启动后默认隐藏主窗口，自启时保持同样的后台行为。
+        'Name=Kwik',
+        'Comment=Kwik',
+        // Kwik 启动后默认隐藏主窗口，自启时保持同样的后台行为。
         `Exec="${execPath}" --hidden`,
         'Terminal=false',
         'X-GNOME-Autostart-enabled=true',

@@ -216,4 +216,4 @@ function search(query: string): SearchResult {
 
 ## 🎉 感谢
 
-感谢你的贡献！每一个 PR、Issue、建议都会让 ZTools 变得更好。
+感谢你的贡献！每一个 PR、Issue、建议都会让 Kwik 变得更好。

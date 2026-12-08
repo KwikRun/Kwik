@@ -1,5 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { LEGACY_OFFICIAL_SYNC_SERVER_URLS } from '../../src/shared/syncServerUrl'
+import {
+  LEGACY_OFFICIAL_SYNC_SERVER_URLS,
+  OFFICIAL_SYNC_SERVER_URL
+} from '../../src/shared/syncServerUrl'
 
 const mocks = vi.hoisted(() => ({
   get: vi.fn(),
@@ -59,7 +62,7 @@ describe('official account server migration', () => {
     const session = await loadOfficialAccountSession()
 
     expect(session).toEqual({
-      serverUrl: 'wss://z-tools.top',
+      serverUrl: OFFICIAL_SYNC_SERVER_URL,
       username: 'legacy-user',
       token: 'legacy-access-token',
       refreshToken: 'legacy-refresh-token'
@@ -70,7 +73,7 @@ describe('official account server migration', () => {
 
   it('keeps legacy users logged in for synchronous readers before persistence runs', () => {
     expect(loadOfficialAccountSessionSync()).toEqual({
-      serverUrl: 'wss://z-tools.top',
+      serverUrl: OFFICIAL_SYNC_SERVER_URL,
       username: 'legacy-user',
       token: 'legacy-access-token',
       refreshToken: 'legacy-refresh-token'
@@ -79,7 +82,7 @@ describe('official account server migration', () => {
   })
 
   it('keeps users already stored on the restored domain without rewriting their tokens', async () => {
-    storedDoc.data.serverUrl = 'wss://z-tools.top'
+    storedDoc.data.serverUrl = OFFICIAL_SYNC_SERVER_URL
 
     await expect(loadOfficialAccountSession()).resolves.toEqual(storedDoc.data)
     expect(mocks.put).not.toHaveBeenCalled()

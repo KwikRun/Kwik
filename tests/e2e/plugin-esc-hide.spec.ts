@@ -7,7 +7,7 @@ const projectRoot = path.resolve(__dirname, '../..')
 const settingsUrlFragments = ['http://127.0.0.1:15177', 'internal-plugins/setting/index.html']
 
 /**
- * 使用隔离数据目录启动当前构建的 ZTools 测试实例。
+ * 使用隔离数据目录启动当前构建的 Kwik 测试实例。
  * @param dataRoot 测试实例专用数据目录。
  * @param legacyRoot 测试实例专用旧数据目录。
  * @returns 已启动的 Electron 应用实例。
@@ -74,10 +74,8 @@ async function readMainWindowState(
   electronApp: ElectronApplication
 ): Promise<{ visible: boolean; pluginViewCount: number }> {
   return await electronApp.evaluate(({ BrowserWindow }) => {
-    const mainWindow = BrowserWindow.getAllWindows().find(
-      (window) => window.getTitle() === 'ZTools'
-    )
-    if (!mainWindow) throw new Error('未找到 ZTools 主窗口')
+    const mainWindow = BrowserWindow.getAllWindows().find((window) => window.getTitle() === 'Kwik')
+    if (!mainWindow) throw new Error('未找到 Kwik 主窗口')
     return {
       visible: mainWindow.isVisible(),
       pluginViewCount: mainWindow.contentView.children.length
@@ -92,10 +90,8 @@ async function readMainWindowState(
  */
 async function showMainWindow(electronApp: ElectronApplication): Promise<void> {
   await electronApp.evaluate(({ BrowserWindow }) => {
-    const mainWindow = BrowserWindow.getAllWindows().find(
-      (window) => window.getTitle() === 'ZTools'
-    )
-    if (!mainWindow) throw new Error('未找到 ZTools 主窗口')
+    const mainWindow = BrowserWindow.getAllWindows().find((window) => window.getTitle() === 'Kwik')
+    if (!mainWindow) throw new Error('未找到 Kwik 主窗口')
     mainWindow.show()
     mainWindow.webContents.focus()
   })
@@ -260,7 +256,7 @@ async function blurAndWakeMainWindow(electronApp: ElectronApplication): Promise<
     .poll(() =>
       electronApp.evaluate(({ BrowserWindow }) => {
         const main = BrowserWindow.getAllWindows().find(
-          (win) => win.getTitle() === 'ZTools' && win.getBounds().width > 1
+          (win) => win.getTitle() === 'Kwik' && win.getBounds().width > 1
         )!
         if (!main.isVisible()) return false
         const e2eMode = process.env.ZTOOLS_E2E
@@ -288,7 +284,7 @@ async function blurAndWakeMainWindow(electronApp: ElectronApplication): Promise<
           const [width, height] = win.getSize()
           return width === 1 && height === 1
         })
-        const main = windows.find((win) => win.getTitle() === 'ZTools' && win.getBounds().width > 1)
+        const main = windows.find((win) => win.getTitle() === 'Kwik' && win.getBounds().width > 1)
         return !hasAnchor && main?.isVisible() === true
       })
     )
@@ -305,7 +301,7 @@ async function readKeyboardTarget(
 ): Promise<'host' | 'plugin' | null> {
   return await electronApp.evaluate(({ BrowserWindow, webContents }) => {
     const main = BrowserWindow.getAllWindows().find(
-      (win) => win.getTitle() === 'ZTools' && win.getBounds().width > 1
+      (win) => win.getTitle() === 'Kwik' && win.getBounds().width > 1
     )!
     if (!main.isVisible()) return null
     const focused = webContents.getFocusedWebContents()

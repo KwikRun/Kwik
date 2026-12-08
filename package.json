@@ -1,17 +1,17 @@
 {
-  "name": "ZTools",
+  "name": "Kwik",
   "version": "3.3.0",
-  "description": "ZTools",
-  "desktopName": "ztools.desktop",
+  "description": "Kwik",
+  "desktopName": "kwik.desktop",
   "main": "./out/main/index.js",
-  "author": "ZToolsCenter",
-  "homepage": "https://github.com/ZToolsCenter/ZTools",
+  "author": "KwikRun",
+  "homepage": "https://github.com/KwikRun/Kwik",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ZToolsCenter/ZTools.git"
+    "url": "https://github.com/KwikRun/Kwik.git"
   },
   "bugs": {
-    "url": "https://github.com/ZToolsCenter/ZTools/issues"
+    "url": "https://github.com/KwikRun/Kwik/issues"
   },
   "license": "MIT",
   "scripts": {

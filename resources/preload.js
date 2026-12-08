@@ -457,7 +457,7 @@ window.ztools = {
   },
   requestPayment: requestPluginPayment,
   getPaymentRecords: (query = {}) => ipcInvoke('getPaymentRecords', toIpcCloneable(query)),
-  getAppName: () => 'ZTools',
+  getAppName: () => 'Kwik',
   // 获取拖放文件的路径（Electron webUtils）
   getPathForFile: (file) => electron.webUtils.getPathForFile(file),
   // 平台检测
@@ -475,7 +475,7 @@ window.ztools = {
   isDarkColors: () => electron.ipcRenderer.sendSync('is-dark-colors'),
   // 获取当前登录用户的公开资料
   getUser: () => ipcSendSync('getUser'),
-  // 获取当前插件访问 ZTools 服务端的短期鉴权令牌
+  // 获取当前插件访问 Kwik 服务端的短期鉴权令牌
   getUserTempToken: () => ipcInvoke('getUserTempToken'),
   // 获取当前主题信息（isDark, primaryColor, customColor, windowMaterial）
   getThemeInfo: () => ipcSendSync('getThemeInfo'),
@@ -1532,7 +1532,7 @@ window.ztools = {
     syncOpenAIRechargeURL: async (paymentUrl) =>
       await electron.ipcRenderer.invoke('sync:open-ai-recharge-url', paymentUrl),
     /**
-     * 关闭当前爱发电支付窗口并恢复 ZTools 主窗口。
+     * 关闭当前爱发电支付窗口并恢复 Kwik 主窗口。
      * @returns {Promise<unknown>} 窗口关闭结果
      */
     syncCloseAIRechargeWindow: async () =>
@@ -1725,7 +1725,7 @@ window.ztools = {
        */
       getAll: async () => await electron.ipcRenderer.invoke('internal:ai-providers-get-all'),
       /**
-       * 获取只读的 ZTools 官方模型和登录状态。
+       * 获取只读的 Kwik 官方模型和登录状态。
        * @returns {Promise<unknown>} 官方模型查询结果
        */
       getOfficial: async () =>
@@ -1870,15 +1870,15 @@ window.ztools = {
   getIdleUBrowsers: () => ipcSendSync('getIdleZBrowsers'),
   /**
    * 设置 zbrowser Session 代理
-   * ⚠️ 破坏性变更：uTools 为同步 API，ZTools 改为异步（返回 Promise<boolean>）
+   * ⚠️ 破坏性变更：uTools 为同步 API，Kwik 改为异步（返回 Promise<boolean>）
    */
   setUBrowserProxy: (config) => ipcInvoke('setZBrowserProxy', config),
   /**
    * 清除 zbrowser Session 缓存
-   * ⚠️ 破坏性变更：uTools 为同步 API，ZTools 改为异步（返回 Promise<boolean>）
+   * ⚠️ 破坏性变更：uTools 为同步 API，Kwik 改为异步（返回 Promise<boolean>）
    */
   clearUBrowserCache: () => ipcInvoke('clearZBrowserCache'),
-  /** ubrowserLogin 兼容桩（ZTools 暂不支持，返回 null） */
+  /** ubrowserLogin 兼容桩（Kwik 暂不支持，返回 null） */
   ubrowserLogin: () => ipcInvoke('ubrowserLogin'),
   // ── FFmpeg API ──
   // 注意：runFFmpeg 在 preload 端直接 spawn 子进程，而非走 IPC 转发到主进程。

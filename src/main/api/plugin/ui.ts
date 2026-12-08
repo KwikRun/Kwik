@@ -112,7 +112,7 @@ export class PluginUIAPI extends MainWindowClient {
   private showNotification(event: Electron.IpcMainInvokeEvent, body: string): void {
     if (Notification.isSupported()) {
       const options: Electron.NotificationConstructorOptions = {
-        title: 'ZTools',
+        title: 'Kwik',
         body: body
       }
 

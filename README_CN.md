@@ -1,16 +1,16 @@
-# ZTools
+# Kwik
 
 <div align="center">
 
-<img src="./.github/assets/icon.png" alt="ZTools Logo" width="120">
+<img src="./.github/assets/icon.png" alt="Kwik Logo" width="120">
 
-**一个高性能、可扩展的应用启动器和插件平台**
+**一个高性能、可扩展的应用启动器和插件平台，Fork自ZTools**
 
 _uTools 的开源实现 | 支持 macOS 和 Windows_
 
-[![GitHub release](https://img.shields.io/github/v/release/lzx8589561/ZTools)](https://github.com/ZToolsCenter/ZTools/releases)
+[![GitHub release](https://img.shields.io/github/v/release/lzx8589561/ZTools)](https://github.com/KwikRun/Kwik/releases)
 [![License](https://img.shields.io/github/license/lzx8589561/ZTools)](./LICENSE)
-[![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-blue)](https://github.com/ZToolsCenter/ZTools)
+[![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-blue)](https://github.com/KwikRun/Kwik)
 
 [English](./README.md) | 简体中文
 
@@ -31,7 +31,7 @@ _uTools 的开源实现 | 支持 macOS 和 Windows_
 ## 📸 预览
 
 <div align="center">
-  <img src="./.github/assets/demo.gif" alt="ZTools 演示" width="600">
+  <img src="./.github/assets/demo.gif" alt="Kwik 演示" width="600">
   <p><i>快速启动应用和搜索功能演示</i></p>
 </div>
 
@@ -68,7 +68,7 @@ _uTools 的开源实现 | 支持 macOS 和 Windows_
 
 #### 方式 1：下载预编译版本（推荐）
 
-从 [Releases](https://github.com/ZToolsCenter/ZTools/releases) 页面下载最新版本：
+从 [Releases](https://github.com/KwikRun/Kwik/releases) 页面下载最新版本：
 
 - **macOS**: `ztools-x.x.x.dmg` 或 `ZTools-x.x.x-arm64-mac.zip`
 - **Windows**: `ztools-x.x.x-setup.exe` 或 `ztools-x.x.x-win.zip`
@@ -77,8 +77,12 @@ _uTools 的开源实现 | 支持 macOS 和 Windows_
 
 ```bash
 # 克隆仓库
-git clone https://github.com/ZToolsCenter/ZTools.git
-cd ZTools
+git clone https://github.com/KwikRun/Kwik.git
+cd Kwik
+
+# 安装设置页面依赖
+cd internal-plugins/setting
+pnpm install --frozen-lockfile --ignore-workspace
 
 # 安装依赖
 pnpm install
@@ -102,7 +106,7 @@ pnpm build:linux:arm64 # Linux (按 arm64 架构打包)
 
 ## 🧩 插件开发
 
-ZTools 是一个强大、可扩展的插件平台，使用自定义插件提升您的生产力。通过简单的配置、丰富的 API 以及跨平台支持，您可以轻松开发出功能强大的插件。
+Kwik 是一个强大、可扩展的插件平台，使用自定义插件提升您的生产力。通过简单的配置、丰富的 API 以及跨平台支持，您可以轻松开发出功能强大的插件。
 
 **插件系统特点**：
 
@@ -111,7 +115,7 @@ ZTools 是一个强大、可扩展的插件平台，使用自定义插件提升�
 - 🎯 **灵活的指令** - 使用文本、正则或全局钩子触发您的插件，以适应任何工作流
 - 🌍 **跨平台** - 一次构建，在 Windows、macOS 和 Linux 上运行，在所有设备上获得一致的体验
 
-> 📖 **完整文档**：查看 [ZTools 开发者文档](https://ztoolscenter.github.io/ZTools-doc/) 了解更多详情
+> 📖 **完整文档**：查看 [Kwik 开发者文档](https://ztoolscenter.github.io/ZTools-doc/) 了解更多详情
 
 ## 🛠️ 技术栈
 
@@ -128,7 +132,7 @@ ZTools 是一个强大、可扩展的插件平台，使用自定义插件提升�
 ## 📁 项目结构
 
 ```
-ztools/
+Kwik/
 ├── src/
 │   ├── main/              # 主进程
 │   │   ├── api/          # IPC API 模块
@@ -162,10 +166,10 @@ ztools/
 
 ### 代码拉取
 
-贡献代码时，请先 fork 对应的仓库。API 类型定义和插件 CLI 分别在 [ztools-api-types](https://github.com/ZToolsCenter/ztools-api-types) 和 [ztools-plugin-cli](https://github.com/ZToolsCenter/ztools-plugin-cli) 中维护。
+贡献代码时，请先 fork 对应的仓库。API 类型定义和插件 CLI 分别在 [ztools-api-types](https://github.com/KwikRun/ztools-api-types) 和 [ztools-plugin-cli](https://github.com/KwikRun/ztools-plugin-cli) 中维护。
 
 ```bash
-git clone https://github.com/ZToolsCenter/ZTools.git
+git clone https://github.com/KwikRun/Kwik.git
 ```
 
 ### 开发命令
@@ -173,6 +177,10 @@ git clone https://github.com/ZToolsCenter/ZTools.git
 ```bash
 # 安装依赖
 pnpm install
+
+# 安装设置页面依赖
+cd internal-plugins/setting
+pnpm install --frozen-lockfile --ignore-workspace
 
 # 开发模式（热重载）
 pnpm dev
@@ -223,12 +231,12 @@ pnpm build:unpack       # 打包但不生成安装包（调试用）
 
 ## 🐛 问题反馈
 
-遇到问题？请在 [Issues](https://github.com/ZToolsCenter/ZTools/issues) 中反馈。
+遇到问题？请在 [Issues](https://github.com/KwikRun/Kwik/issues) 中反馈。
 
 提交 Issue 时请包含：
 
 - 操作系统版本
-- ZTools 版本
+- Kwik 版本
 - 复现步骤
 - 错误日志（如有）
 
@@ -238,6 +246,7 @@ pnpm build:unpack       # 打包但不生成安装包（调试用）
 
 ## 💝 致谢
 
+- [ZTools](https://github.com/ZToolsCenter/ZTools) - Fork
 - [uTools](https://u.tools/) - 灵感来源
 - [Electron](https://www.electronjs.org/) - 跨平台桌面应用框架
 - [Vue.js](https://vuejs.org/) - 渐进式 JavaScript 框架

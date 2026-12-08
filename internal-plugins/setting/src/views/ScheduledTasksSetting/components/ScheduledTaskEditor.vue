@@ -269,7 +269,7 @@ function handleSave(): void {
         </label>
       </div>
       <span class="form-hint">
-        到点时设备休眠或 ZTools 未运行，则在下次恢复后运行一次；关闭时超过 2 分钟即跳过
+        到点时设备休眠或 Kwik 未运行，则在下次恢复后运行一次；关闭时超过 2 分钟即跳过
       </span>
     </div>
 

@@ -3,7 +3,7 @@ import { execFile } from 'child_process'
 import { app, BrowserWindow, ipcMain, screen, shell, systemPreferences } from 'electron'
 import { getPreloadPath, getRendererPath } from '../utils/appBundlePath'
 
-const APP_BUNDLE_ID = 'top.z-tools'
+const APP_BUNDLE_ID = 'run.kwik'
 let permissionWindow: BrowserWindow | null = null
 
 export function isAccessibilityPermissionWindowActive(): boolean {
@@ -113,7 +113,7 @@ function showAccessibilityPermissionWindow(): Promise<void> {
     const handleOpenSettings = (event: Electron.IpcMainEvent): void => {
       if (!isPermissionWindowSender(event)) return
 
-      // 先触发系统授权请求，确保 ZTools 出现在辅助功能应用列表中。
+      // 先触发系统授权请求，确保 Kwik 出现在辅助功能应用列表中。
       systemPreferences.isTrustedAccessibilityClient(true)
       window.setAlwaysOnTop(false)
       void shell
@@ -146,7 +146,7 @@ function showAccessibilityPermissionWindow(): Promise<void> {
             if (!window.isDestroyed()) {
               window.webContents.send('accessibility-permission:reset-result', {
                 success: false,
-                error: '权限重置失败，请在系统设置中手动删除 ZTools'
+                error: '权限重置失败，请在系统设置中手动删除 Kwik'
               })
             }
             return

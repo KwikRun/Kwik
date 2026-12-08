@@ -1,10 +1,26 @@
-name: Build Windows x64
+name: Build Windows
 
 on:
+  workflow_call:
+    inputs:
+      version:
+        description: '发布版本号'
+        type: string
+        required: false
+        default: ''
   workflow_dispatch:
+    inputs:
+      version:
+        description: '版本号，例如 3.3.0；留空则沿用 package.json'
+        required: false
+        default: ''
 
 permissions:
   contents: read
+
+# workflow_call 不继承调用方 env，后端地址必须在每个平台 workflow 内单独注入。
+env:
+  ZTOOLS_OFFICIAL_SYNC_SERVER_URL: ${{ vars.ZTOOLS_SERVER_URL || 'https://i.kwik.run' }}
 
 jobs:
   build:
@@ -12,33 +28,17 @@ jobs:
     runs-on: windows-latest
 
     steps:
+      # 本地 action 位于本仓库，必须先检出仓库，GitHub 才能加载其 action.yml。
       - name: Check out git repository
         uses: actions/checkout@v4
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v2
+      - name: Setup build environment
+        uses: ./.github/actions/setup-build
         with:
-          version: 10.33.0
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.10'
-
-      - name: Install Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: 'pnpm'
-
-      - name: Install plugin dependencies
-        working-directory: internal-plugins/setting
-        run: pnpm install --frozen-lockfile --ignore-workspace
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+          version: ${{ inputs.version }}
 
       - name: Build and package
+        shell: bash
         run: pnpm run build:win
 
       - name: Verify release packages
@@ -51,10 +51,11 @@ jobs:
             throw 'Windows x64 portable package is missing'
           }
 
+      # 产物名必须与编排 workflow 中的 artifact-<os>-<arch> 保持一一对应。
       - name: Upload Windows x64 packages
         uses: actions/upload-artifact@v4
         with:
-          name: ztools-windows-x64
+          name: artifact-windows-latest-x64
           path: |
             dist/*-win-x64-setup.exe
             dist/*-win-x64.zip

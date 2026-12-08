@@ -10,7 +10,7 @@ import {
 
 // ━━━ Types ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-/** 插件市场中单个插件的描述信息（来自 ZTools 线上市场 API） */
+/** 插件市场中单个插件的描述信息（来自 Kwik 线上市场 API） */
 export type PluginMarketPlugin = {
   name: string
   version: string
@@ -202,7 +202,7 @@ const PLUGIN_MARKET_LATEST_UNAVAILABLE_CACHE_MS = 60 * 1000
 
 /**
  * 插件市场 API。
- * 负责从 ZTools 线上市场获取插件列表、缓存管理和首页 storefront 视图数据构建。
+ * 负责从 Kwik 线上市场获取插件列表、缓存管理和首页 storefront 视图数据构建。
  */
 export class PluginMarketAPI {
   private latestPluginCache = new Map<string, PluginMarketLatestCacheEntry>()
@@ -246,7 +246,7 @@ export class PluginMarketAPI {
       const timestamp = Date.now()
       const platform = process.platform
 
-      console.log('[Plugins] 从 ZTools 插件市场获取列表...', marketApiBase)
+      console.log('[Plugins] 从 Kwik 插件市场获取列表...', marketApiBase)
 
       const [marketResponse, recommendations, popularRanking, recentRanking] = await Promise.all([
         httpGet(

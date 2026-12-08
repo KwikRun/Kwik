@@ -89,7 +89,7 @@ function selectMetadataFile(metadata, suffix) {
 }
 
 /**
- * 将当前 GitHub Release 和更新元数据同步到 ZTools 服务端。
+ * 将当前 GitHub Release 和更新元数据同步到 Kwik 服务端。
  * @returns {Promise<void>} 同步完成后结束的 Promise。
  * @throws {Error} 元数据、GitHub Release 或服务端请求无效时抛出错误。
  */
@@ -136,6 +136,17 @@ async function main() {
     body: JSON.stringify(payload)
   })
   const body = await response.text()
+
+  // 前端站点会把未知的 /api 路径回落到 SPA 的 index.html，并以 200 返回 HTML；
+  // 若只检查 response.ok，配置错域名时会静默"同步成功"，必须在 CI 中硬失败。
+  const contentType = response.headers.get('content-type') || ''
+  if (!contentType.toLowerCase().includes('json')) {
+    throw new Error(
+      `同步接口返回的不是 JSON（HTTP ${response.status}, content-type: ${contentType || '空'}）。` +
+        `请检查 ZTOOLS_RELEASE_SYNC_URL 是否指向后端 API 域名而非前端站点。响应片段: ${body.slice(0, 200)}`
+    )
+  }
+
   if (!response.ok) throw new Error(`同步版本到服务端失败: ${response.status} ${body}`)
   process.stdout.write(`${body}\n`)
 }

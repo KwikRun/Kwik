@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { OFFICIAL_SYNC_SERVER_URL } from '../../src/shared/syncServerUrl'
 
 const mockGet = vi.hoisted(() => vi.fn())
 const mockPut = vi.hoisted(() => vi.fn())
@@ -31,7 +32,7 @@ describe('requestPluginMarket', () => {
       _id: 'AUTH/official-account',
       _rev: '1-test',
       data: {
-        serverUrl: 'wss://z-tools.top',
+        serverUrl: OFFICIAL_SYNC_SERVER_URL,
         token: 'expired-token',
         refreshToken: 'expired-refresh-token',
         username: 'official-user'
@@ -74,7 +75,7 @@ describe('requestPluginMarket', () => {
       _id: 'AUTH/official-account',
       _rev: '1-test',
       data: {
-        serverUrl: 'wss://z-tools.top',
+        serverUrl: OFFICIAL_SYNC_SERVER_URL,
         token: 'expired-token',
         refreshToken: 'expired-refresh-token',
         username: 'official-user'

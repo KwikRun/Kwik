@@ -15,7 +15,7 @@
       <label class="form-label">快捷键</label>
       <HotkeyInput v-model="recordedShortcut" :platform="platform" placeholder="点击录制快捷键" />
       <span v-if="isAppShortcut" class="form-hint">
-        应用快捷键仅在 ZTools 窗口激活时生效，不会与其他应用冲突
+        应用快捷键仅在 Kwik 窗口激活时生效，不会与其他应用冲突
       </span>
     </div>
 

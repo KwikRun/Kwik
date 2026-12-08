@@ -19,7 +19,7 @@ interface DetachedWindowLayoutSnapshot {
 }
 
 /**
- * 使用隔离数据目录启动当前构建的 ZTools 测试实例。
+ * 使用隔离数据目录启动当前构建的 Kwik 测试实例。
  * @param dataRoot 测试实例专用数据目录。
  * @param legacyRoot 测试实例专用旧数据目录。
  * @returns 已启动的 Electron 应用实例。
@@ -86,10 +86,8 @@ async function readMainWindowLayout(
   electronApp: ElectronApplication
 ): Promise<MainWindowLayoutSnapshot> {
   return await electronApp.evaluate(({ BrowserWindow }) => {
-    const mainWindow = BrowserWindow.getAllWindows().find(
-      (window) => window.getTitle() === 'ZTools'
-    )
-    if (!mainWindow) throw new Error('未找到 ZTools 主窗口')
+    const mainWindow = BrowserWindow.getAllWindows().find((window) => window.getTitle() === 'Kwik')
+    if (!mainWindow) throw new Error('未找到 Kwik 主窗口')
 
     const pluginView = mainWindow.contentView.children[0]
     return {
@@ -304,7 +302,7 @@ test('紧凑顶部栏同时作用于搜索页和插件页并可持久化', async
       const primary = screen.getPrimaryDisplay()
       const display = screen.getAllDisplays().find(({ id }) => id !== primary.id) ?? primary
       if (display.id !== primary.id) {
-        const mainWindow = BrowserWindow.getAllWindows().find((win) => win.getTitle() === 'ZTools')!
+        const mainWindow = BrowserWindow.getAllWindows().find((win) => win.getTitle() === 'Kwik')!
         mainWindow.setPosition(primary.workArea.x, primary.workArea.y)
       }
       const { x, y, width, height } = display.workArea

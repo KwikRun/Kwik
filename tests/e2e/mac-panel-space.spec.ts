@@ -17,7 +17,7 @@ async function summonMainWindow(application: ElectronApplication): Promise<{
 }> {
   return await application.evaluate(({ BrowserWindow, ipcMain }) => {
     const main = BrowserWindow.getAllWindows().find(
-      (win) => win.getTitle() === 'ZTools' && win.getBounds().width > 1
+      (win) => win.getTitle() === 'Kwik' && win.getBounds().width > 1
     )
     if (!main) throw new Error('未找到主窗口')
     // 通过产品现有入口测试隐藏后唤起，避免绕开 WindowManager 的迁移流程。
@@ -39,7 +39,7 @@ async function summonMainWindow(application: ElectronApplication): Promise<{
 async function setRememberedPosition(application: ElectronApplication): Promise<number[]> {
   return await application.evaluate(({ BrowserWindow, ipcMain, screen }) => {
     const main = BrowserWindow.getAllWindows().find(
-      (win) => win.getTitle() === 'ZTools' && win.getBounds().width > 1
+      (win) => win.getTitle() === 'Kwik' && win.getBounds().width > 1
     )!
     const { x, y, width, height } = screen.getPrimaryDisplay().workArea
     // 固定定位所读的光标坐标，无需移动系统光标，也不影响其它应用。
@@ -69,9 +69,7 @@ async function readPositionAfterAnchorRelease(application: ElectronApplication):
           const [width, height] = win.getSize()
           return width === 1 && height === 1
         }).length
-        const main = windows.find(
-          (win) => win.getTitle() === 'ZTools' && win.getBounds().width > 1
-        )!
+        const main = windows.find((win) => win.getTitle() === 'Kwik' && win.getBounds().width > 1)!
         return { anchors, mainPosition: main.getPosition() }
       })
       position = mainPosition
@@ -82,7 +80,7 @@ async function readPositionAfterAnchorRelease(application: ElectronApplication):
 }
 
 /**
- * 启动独立前台应用，模拟用户在其它应用的全屏 Space 呼出 ZTools。
+ * 启动独立前台应用，模拟用户在其它应用的全屏 Space 呼出 Kwik
  * @param dataRoot 本用例的临时数据目录。
  * @returns 前台测试应用。
  * @throws 写入测试入口或启动 Electron 失败时抛出原始错误。

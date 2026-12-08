@@ -10,7 +10,7 @@
     <section class="payment-card">
       <header class="brand-header">
         <div class="brand-mark">
-          <img :src="logo" alt="ZTools" />
+          <img :src="logo" alt="Kwik" />
         </div>
         <div class="brand-copy">
           <div class="eyebrow">ZTools 安全支付</div>

@@ -4,7 +4,7 @@ import UnoCSS from 'unocss/vite'
 import { fileURLToPath, URL } from 'node:url'
 
 const officialSyncServerUrl =
-  process.env.ZTOOLS_OFFICIAL_SYNC_SERVER_URL?.trim() || 'https://z-tools.top'
+  process.env.ZTOOLS_OFFICIAL_SYNC_SERVER_URL?.trim() || 'http://dev.991788.xyz'
 
 // https://vitejs.dev/config/
 export default defineConfig({

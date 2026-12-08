@@ -21,7 +21,7 @@ import {
 } from '../../shared/aiProviderShared.js'
 
 const OFFICIAL_PROVIDER_ID = 'ztools-official'
-const OFFICIAL_PROVIDER_NAME = 'ZTools 官方模型'
+const OFFICIAL_PROVIDER_NAME = 'Kwik 官方模型'
 const OFFICIAL_MODEL_REF_PREFIX = 'official:'
 const CATALOG_CACHE_TTL = 5 * 60 * 1000
 
@@ -97,7 +97,7 @@ export function toProviderModel(model: OfficialAiModel): AiProviderModel {
     ref: `${OFFICIAL_MODEL_REF_PREFIX}${model.id}`,
     modelId: model.id,
     icon: model.icon,
-    description: `${model.family || 'GLM'} · ZTools 官方 AI`,
+    description: `${model.family || 'GLM'} · Kwik 官方 AI`,
     contextWindow: model.capabilities.contextWindow || DEFAULT_AI_CONTEXT_WINDOW,
     inputModalities: modalities.length ? modalities : ['text'],
     reasoning,
@@ -127,7 +127,7 @@ class OfficialAIService {
     })
     const data = (await response.json()) as OfficialAiModelCatalog & { error?: string }
     if (!response.ok || !data.provider || !Array.isArray(data.models)) {
-      throw new Error(data.error || '获取 ZTools 官方模型失败')
+      throw new Error(data.error || '获取 Kwik 官方模型失败')
     }
     const catalog = { ...data, models: data.models.filter((model) => model.enabled) }
     this.catalogCache = { value: catalog, expiresAt: Date.now() + CATALOG_CACHE_TTL }

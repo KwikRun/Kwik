@@ -13,7 +13,7 @@ const projectRoot = path.resolve(__dirname, '../..')
 
 /**
  * 等待主窗口完成原生隐藏，避免测试在系统可见状态尚未同步时马上重新显示。
- * @param electronApp 隔离的 ZTools Electron 实例。
+ * @param electronApp 隔离的 Kwik Electron 实例。
  * @returns 隐藏事件完成后结束的 Promise。
  */
 async function hidePanel(electronApp: ElectronApplication): Promise<void> {
@@ -28,7 +28,7 @@ async function hidePanel(electronApp: ElectronApplication): Promise<void> {
 
 /**
  * 经由真实应用的二次启动入口唤出主窗口，检查本次新建的锚点在正式显示后解除挂接并释放。
- * @param electronApp 隔离的 ZTools Electron 实例。
+ * @param electronApp 隔离的 Kwik Electron 实例。
  * @param page 主窗口渲染页面，用于等待本次唤出的焦点消息处理完成。
  * @returns 检查完成后结束的 Promise。
  */
@@ -118,7 +118,7 @@ test('macOS 全屏迁移后保持独立窗口显示与输入焦点', async () =>
       `const { app, BrowserWindow } = require('electron')
 app.setPath('userData', ${JSON.stringify(path.join(dataRoot, 'fixture-data'))})
 app.whenReady().then(() => {
-  const win = new BrowserWindow({ title: 'ZTools Fullscreen Fixture', width: 900, height: 600 })
+  const win = new BrowserWindow({ title: 'Kwik Fullscreen Fixture', width: 900, height: 600 })
   win.loadURL('data:text/html,<body style="background: navy; color: white">Fullscreen Space fixture</body>')
 })
 `

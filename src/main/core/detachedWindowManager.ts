@@ -439,7 +439,7 @@ class DetachedWindowManager {
 
         // 设置插件窗口ID，避免任务栏窗口合并
         win.setAppDetails({
-          appId: 'ZTools.' + pluginName
+          appId: 'Kwik.' + pluginName
         })
       }
 

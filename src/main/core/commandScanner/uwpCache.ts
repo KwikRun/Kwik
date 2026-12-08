@@ -8,7 +8,7 @@ interface CachedAppCommand {
 }
 
 /**
- * 从 ZTools 图标协议 URL 中还原本地文件路径。
+ * 从 Kwik 图标协议 URL 中还原本地文件路径。
  *
  * @param iconUrl 待解析的图标 URL。
  * @returns 解码后的本地路径；协议或编码无效时返回 null。

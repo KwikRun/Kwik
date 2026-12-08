@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { OFFICIAL_SYNC_SERVER_URL } from '../../src/shared/syncServerUrl'
 
 const { lmdbGet, lmdbPut } = vi.hoisted(() => ({
   lmdbGet: vi.fn(),
@@ -44,7 +45,7 @@ describe('user profile store', () => {
         data: {
           token: 'secret',
           username: 'zing',
-          serverUrl: 'wss://z-tools.top'
+          serverUrl: OFFICIAL_SYNC_SERVER_URL
         }
       })
       .mockReturnValueOnce({
@@ -69,7 +70,7 @@ describe('user profile store', () => {
         data: {
           token: 'secret',
           username: 'new-user',
-          serverUrl: 'wss://z-tools.top'
+          serverUrl: OFFICIAL_SYNC_SERVER_URL
         }
       })
       .mockReturnValueOnce(null)

@@ -22,168 +22,45 @@ permissions:
   contents: write
 
 jobs:
-  build:
-    name: Build on ${{ matrix.os }} (${{ matrix.arch }})
-    runs-on: ${{ matrix.os }}
+  # 编排层只负责确定版本号并扇出到平台 workflow，不做任何安装、打包或签名。
+  macos:
+    name: macOS
+    uses: ./.github/workflows/build-macos.yml
+    # 可复用工作流不会自动继承调用方 secrets，缺省时签名证书与公证凭据全部变成空字符串，
+    # 产物会静默退化为 ad-hoc 签名。这里显式透传，保证 tag 构建仍走正式签名。
+    secrets: inherit
+    with:
+      version: ${{ github.event_name == 'workflow_dispatch' && inputs.version || github.ref_name }}
 
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          # macOS x64 (Intel, available until Aug 2027)
-          - os: macos-15-intel
-            arch: x64
-            build_cmd: pnpm run build:mac:x64
-            # electron-builder expects the certificate subject without its type prefix.
-            signing_identity: 'Zhengzhou Zhongsen Yunke Information Technology Co., Ltd. (4S4HH8375U)'
-          # macOS ARM64 (Apple Silicon)
-          - os: macos-15
-            arch: arm64
-            build_cmd: pnpm run build:mac:arm64
-            signing_identity: 'Zhengzhou Zhongsen Yunke Information Technology Co., Ltd. (4S4HH8375U)'
-          # Windows x64
-          - os: windows-latest
-            arch: x64
-            build_cmd: pnpm run build:win
-            signing_identity: ''
+  windows:
+    name: Windows
+    uses: ./.github/workflows/build-windows.yml
+    with:
+      version: ${{ github.event_name == 'workflow_dispatch' && inputs.version || github.ref_name }}
 
-    steps:
-      - name: Check out git repository
-        uses: actions/checkout@v4
-
-      - name: Resolve release metadata
-        id: release_meta
-        shell: bash
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          INPUT_VERSION: ${{ inputs.version }}
-          INPUT_PRERELEASE: ${{ inputs.prerelease }}
-        run: |
-          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
-            version="${INPUT_VERSION#v}"
-            prerelease="${INPUT_PRERELEASE:-true}"
-          else
-            version="${GITHUB_REF_NAME#v}"
-            case "$version" in
-              *-*) prerelease="true" ;;
-              *) prerelease="false" ;;
-            esac
-          fi
-
-          if [ -z "$version" ]; then
-            echo "Release version is required" >&2
-            exit 1
-          fi
-
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "tag=v$version" >> "$GITHUB_OUTPUT"
-          echo "prerelease=$prerelease" >> "$GITHUB_OUTPUT"
-          echo "make_latest=$([ "$prerelease" = "true" ] && echo false || echo true)" >> "$GITHUB_OUTPUT"
-
-      - name: Set package version
-        env:
-          RELEASE_VERSION: ${{ steps.release_meta.outputs.version }}
-        run: |
-          node -e "const fs=require('fs'); const pkg=JSON.parse(fs.readFileSync('package.json','utf8')); pkg.version=process.env.RELEASE_VERSION; fs.writeFileSync('package.json', JSON.stringify(pkg,null,2)+'\n');"
-
-      - name: Install pnpm
-        uses: pnpm/action-setup@v2
-        with:
-          version: 10.33.0
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.10'
-
-      - name: Install Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: 'pnpm'
-
-      - name: Install plugin dependencies
-        working-directory: internal-plugins/setting
-        # 设置插件使用独立锁文件，避免根 workspace 将安装重定向到主项目。
-        run: pnpm install --frozen-lockfile --ignore-workspace
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Prepare App Store Connect API key
-        if: startsWith(matrix.os, 'macos')
-        shell: bash
-        env:
-          APPLE_API_KEY_BASE64: ${{ secrets.APPLE_API_KEY }}
-          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
-        run: |
-          key_path="$RUNNER_TEMP/AuthKey_${APPLE_API_KEY_ID}.p8"
-
-          # Decode the secret only into the ephemeral runner workspace.
-          node -e 'const fs=require("fs"); fs.writeFileSync(process.argv[1], Buffer.from(process.env.APPLE_API_KEY_BASE64, "base64"))' "$key_path"
-
-          test -s "$key_path"
-          grep -q 'BEGIN PRIVATE KEY' "$key_path"
-          chmod 600 "$key_path"
-          echo "APPLE_API_KEY=$key_path" >> "$GITHUB_ENV"
-
-      # 统一构建命令
-      - name: Build and Package
-        env:
-          CSC_LINK: ${{ startsWith(matrix.os, 'macos') && secrets.MAC_CSC_LINK || '' }}
-          CSC_KEY_PASSWORD: ${{ startsWith(matrix.os, 'macos') && secrets.MAC_CSC_KEY_PASSWORD || '' }}
-          CSC_NAME: ${{ matrix.signing_identity }}
-          APPLE_API_KEY_ID: ${{ startsWith(matrix.os, 'macos') && secrets.APPLE_API_KEY_ID || '' }}
-          APPLE_API_ISSUER: ${{ startsWith(matrix.os, 'macos') && secrets.APPLE_API_ISSUER || '' }}
-          APPLE_TEAM_ID: ${{ startsWith(matrix.os, 'macos') && secrets.APPLE_TEAM_ID || '' }}
-        run: ${{ matrix.build_cmd }}
-
-      - name: Verify macOS signature and notarization
-        if: startsWith(matrix.os, 'macos')
-        shell: bash
-        run: |
-          app_path="$(find dist -maxdepth 3 -type d -name '*.app' -print -quit)"
-          if [ -z "$app_path" ]; then
-            echo 'No macOS app bundle found in dist/' >&2
-            exit 1
-          fi
-
-          # Verify the complete nested bundle before artifacts are uploaded.
-          codesign --verify --deep --strict --verbose=2 "$app_path"
-          xcrun stapler validate "$app_path"
-          spctl --assess --type execute --verbose=4 "$app_path"
-
-      # 上传平台产物（只上传指定文件类型）
-      - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: artifact-${{ matrix.os }}-${{ matrix.arch }}
-          path: |
-            dist/*.exe
-            dist/*.dmg
-            dist/*.zip
-            dist/*.yml
-            dist/*.blockmap
-          if-no-files-found: warn
-
-  build_linux:
-    name: Build Linux
+  linux:
+    name: Linux
     uses: ./.github/workflows/build-linux.yml
     with:
       version: ${{ github.event_name == 'workflow_dispatch' && inputs.version || github.ref_name }}
 
   release:
     name: Release
-    needs: [build, build_linux]
+    needs: [macos, windows, linux]
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.publish_release }}
     runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.release_meta.outputs.tag }}
 
+    env:
+      # 未配置时跳过服务端同步，保证 GitHub Release 仍能正常产出。
+      ZTOOLS_RELEASE_SYNC_TOKEN: ${{ secrets.ZTOOLS_RELEASE_SYNC_TOKEN }}
+
     steps:
       - name: Check out git repository
         uses: actions/checkout@v4
 
+      # 版本号在各平台构建阶段已写入产物，这里只用于命名 Release 与更新元数据。
       - name: Resolve release metadata
         id: release_meta
         shell: bash
@@ -191,12 +68,13 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           INPUT_VERSION: ${{ inputs.version }}
           INPUT_PRERELEASE: ${{ inputs.prerelease }}
+          SOURCE_REF_NAME: ${{ github.ref_name }}
         run: |
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             version="${INPUT_VERSION#v}"
             prerelease="${INPUT_PRERELEASE:-true}"
           else
-            version="${GITHUB_REF_NAME#v}"
+            version="${SOURCE_REF_NAME#v}"
             case "$version" in
               *-*) prerelease="true" ;;
               *) prerelease="false" ;;
@@ -213,14 +91,8 @@ jobs:
           echo "prerelease=$prerelease" >> "$GITHUB_OUTPUT"
           echo "make_latest=$([ "$prerelease" = "true" ] && echo false || echo true)" >> "$GITHUB_OUTPUT"
 
-      - name: Set package version
-        env:
-          RELEASE_VERSION: ${{ steps.release_meta.outputs.version }}
-        run: |
-          node -e "const fs=require('fs'); const pkg=JSON.parse(fs.readFileSync('package.json','utf8')); pkg.version=process.env.RELEASE_VERSION; fs.writeFileSync('package.json', JSON.stringify(pkg,null,2)+'\n');"
-
       - name: Install pnpm
-        uses: pnpm/action-setup@v2
+        uses: pnpm/action-setup@v4
         with:
           version: 10.33.0
 
@@ -230,6 +102,7 @@ jobs:
           node-version: 22
           cache: 'pnpm'
 
+      # updater.mjs 需要 YAML 依赖来生成和合并更新清单。
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
@@ -264,6 +137,7 @@ jobs:
           path: dist/linux-arm64
 
       # 合并 macOS 双架构元数据，并规范化 Windows 与 macOS 的更新清单。
+      # 该步骤会重写 changelog.md 追加下载链接，必须早于 Release 上传。
       - name: Generate update info
         env:
           RELEASE_VERSION: ${{ steps.release_meta.outputs.version }}
@@ -302,13 +176,13 @@ jobs:
             dist/linux-arm64/*.tar.gz
             dist/release/*.yml
 
-      - name: Sync release metadata to ZTools server
+      - name: Sync release metadata to Kwik server
+        if: env.ZTOOLS_RELEASE_SYNC_TOKEN != ''
         env:
           GITHUB_TOKEN: ${{ github.token }}
           RELEASE_VERSION: ${{ steps.release_meta.outputs.version }}
           RELEASE_TAG: ${{ steps.release_meta.outputs.tag }}
-          ZTOOLS_RELEASE_SYNC_TOKEN: ${{ secrets.ZTOOLS_RELEASE_SYNC_TOKEN }}
-          ZTOOLS_RELEASE_SYNC_URL: https://z-tools.top
+          ZTOOLS_RELEASE_SYNC_URL: ${{ vars.ZTOOLS_SERVER_URL || 'https://i.kwik.run' }}
           WINDOWS_UPDATE_METADATA: dist/release/latest.yml
           MAC_UPDATE_METADATA: dist/release/latest-mac.yml
         run: node scripts/sync-release-server.mjs

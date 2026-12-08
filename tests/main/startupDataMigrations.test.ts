@@ -142,7 +142,7 @@ describe('startupDataMigrations', () => {
 
   it('repairs migrated plugin, history, and avatar file URLs idempotently', () => {
     const homeDir = path.join(path.sep, 'Users', 'tester')
-    const legacyUserDataPath = path.join(homeDir, 'Library', 'Application Support', 'ZTools')
+    const legacyUserDataPath = path.join(homeDir, 'Library', 'Application Support', 'Kwik')
     const oldPluginLogo = pathToFileURL(
       path.join(legacyUserDataPath, 'plugins', 'demo', 'logo.png')
     ).href

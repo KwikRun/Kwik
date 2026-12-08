@@ -9,7 +9,7 @@ import {
 } from './runtimeCompatibility'
 
 if (process.platform === 'win32') {
-  app.setAppUserModelId('top.z-tools')
+  app.setAppUserModelId('run.kwik')
   // 避免 Chromium 内容在原生窗口出现之后单独缩放淡入，不改变系统动画设置。
   app.commandLine.appendSwitch('wm-window-animations-disabled')
 }
@@ -83,10 +83,10 @@ async function showBlockingRuntimePrompt(): Promise<void> {
     await app.whenReady()
     const result = await dialog.showMessageBox({
       type: 'warning',
-      title: '需要更新 ZTools',
+      title: '需要更新 Kwik',
       message: '当前版本需要升级后才能继续使用',
       detail:
-        'ZTools 的基础组件已经升级，当前版本无法直接完成更新。请安装最新完整版本，您的数据、设置和插件都会保留。',
+        'Kwik 的基础组件已经升级，当前版本无法直接完成更新。请安装最新完整版本，您的数据、设置和插件都会保留。',
       buttons: ['下载最新版本', '退出应用'],
       defaultId: 0,
       cancelId: 1,

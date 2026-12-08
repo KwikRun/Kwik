@@ -287,7 +287,7 @@ export class AppsAPI extends MainWindowClient {
         let hasUwpPackageChanges = false
         if (process.platform === 'win32') {
           try {
-            // 轻量比较包注册快照，补偿 ZTools 未运行期间错过的安装、更新和卸载事件。
+            // 轻量比较包注册快照，补偿 Kwik 未运行期间错过的安装、更新和卸载事件。
             currentUwpPackageSnapshot = UwpManager.getPackageSnapshot()
             const cachedUwpPackageSnapshot = databaseAPI.dbGet(AppsAPI.UWP_PACKAGE_SNAPSHOT_KEY)
             hasUwpPackageChanges = hasUwpPackageSnapshotChanged(

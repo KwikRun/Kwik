@@ -121,6 +121,6 @@ listButton.addEventListener('click', () => run('list', () => api.list()))
 if (api) {
   void run('list', () => api.list())
 } else {
-  status.textContent = '当前 ZTools 未提供插件定时任务 API。'
+  status.textContent = '当前 Kwik 未提供插件定时任务 API。'
   document.querySelectorAll('button').forEach((button) => (button.disabled = true))
 }

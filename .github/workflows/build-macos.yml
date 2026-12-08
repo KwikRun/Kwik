@@ -1,0 +1,176 @@
+name: Build macOS
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        description: '发布版本号'
+        type: string
+        required: false
+        default: ''
+  workflow_dispatch:
+    inputs:
+      version:
+        description: '版本号，例如 3.3.0；留空则沿用 package.json'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+# workflow_call 不继承调用方 env，后端地址必须在每个平台 workflow 内单独注入；
+# 漏写会让主进程把 'https://z-tools.top' 编译进产物。
+env:
+  ZTOOLS_OFFICIAL_SYNC_SERVER_URL: ${{ vars.ZTOOLS_SERVER_URL || 'https://i.kwik.run' }}
+
+jobs:
+  build:
+    name: Build macOS (${{ matrix.arch }})
+    runs-on: ${{ matrix.os }}
+
+    # secrets 不能直接出现在 if 中，门控用的 secret 必须提升到 job 级 env。
+    env:
+      MAC_CSC_LINK: ${{ secrets.MAC_CSC_LINK }}
+      MAC_CSC_KEY_PASSWORD: ${{ secrets.MAC_CSC_KEY_PASSWORD }}
+      MAC_SIGN_IDENTITY: ${{ secrets.MAC_SIGN_IDENTITY }}
+      APPLE_API_KEY_BASE64: ${{ secrets.APPLE_API_KEY }}
+      APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+      APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Intel 镜像由 GitHub 托管至 2027-08
+          - os: macos-15-intel
+            arch: x64
+            electron_builder_arch: --x64
+          - os: macos-15
+            arch: arm64
+            electron_builder_arch: --arm64
+
+    steps:
+      # 本地 action 位于本仓库，必须先检出仓库，GitHub 才能加载其 action.yml。
+      - name: Check out git repository
+        uses: actions/checkout@v4
+
+      - name: Setup build environment
+        uses: ./.github/actions/setup-build
+        with:
+          version: ${{ inputs.version }}
+
+      # 签名模式的唯一出口：identity 只经 --config.mac.identity 传递，
+      # 不走 CSC_NAME，避免空值导致完全跳过签名、arm64 产物被判定为已损坏。
+      - name: Resolve macOS signing mode
+        id: signing
+        shell: bash
+        run: |
+          if [ -n "${MAC_CSC_LINK:-}" ]; then
+            echo "extra_args=--config.mac.identity=${MAC_SIGN_IDENTITY:-}" >> "$GITHUB_OUTPUT"
+            echo "notarize=$([ -n "${APPLE_API_KEY_BASE64:-}" ] && [ -n "${APPLE_API_KEY_ID:-}" ] && [ -n "${APPLE_API_ISSUER:-}" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+            echo "### macOS 签名：Developer ID" >> "$GITHUB_STEP_SUMMARY"
+          else
+            # 无证书时必须 ad-hoc 签名，否则 Info.plist 改写后签名链失效。
+            echo "extra_args=--config.mac.identity=-" >> "$GITHUB_OUTPUT"
+            echo "notarize=false" >> "$GITHUB_OUTPUT"
+            echo "### macOS 签名：ad-hoc（未配置 MAC_CSC_LINK，不做公证）" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Prepare App Store Connect API key
+        if: steps.signing.outputs.notarize == 'true'
+        shell: bash
+        run: |
+          key_path="$RUNNER_TEMP/AuthKey_${APPLE_API_KEY_ID}.p8"
+
+          # 只写入 runner 临时目录，随实例销毁。
+          node -e 'const fs=require("fs"); fs.writeFileSync(process.argv[1], Buffer.from(process.env.APPLE_API_KEY_BASE64, "base64"))' "$key_path"
+
+          test -s "$key_path"
+          grep -q 'BEGIN PRIVATE KEY' "$key_path"
+          chmod 600 "$key_path"
+          echo "APPLE_API_KEY=$key_path" >> "$GITHUB_ENV"
+
+      - name: Build and package
+        shell: bash
+        env:
+          EXTRA_ARGS: ${{ steps.signing.outputs.extra_args }}
+          NOTARIZE: ${{ steps.signing.outputs.notarize }}
+          ELECTRON_BUILDER_ARCH: ${{ matrix.electron_builder_arch }}
+        run: |
+          # cross-env 在构建脚本内只覆盖该脚本进程，这里显式导出保证 electron-vite 选对平台入口。
+          export ZTOOLS_TARGET_PLATFORM=darwin
+
+          # 空字符串会被 @electron/osx-sign 解析成工作目录并报 "not a file"，必须彻底 unset。
+          if [ "$NOTARIZE" != "true" ]; then
+            unset APPLE_API_KEY_ID APPLE_API_ISSUER APPLE_TEAM_ID
+            unset CSC_LINK CSC_KEY_PASSWORD
+          else
+            export CSC_LINK="$MAC_CSC_LINK"
+            export CSC_KEY_PASSWORD="$MAC_CSC_KEY_PASSWORD"
+          fi
+
+          pnpm run build
+          pnpm exec electron-builder --mac $ELECTRON_BUILDER_ARCH $EXTRA_ARGS --publish never
+
+      # 正式签名 + 公证：整包签名链、公证票据、Gatekeeper 评估。
+      - name: Verify signed release bundle
+        if: steps.signing.outputs.notarize == 'true'
+        shell: bash
+        run: |
+          app_path="$(find dist -maxdepth 3 -type d -name '*.app' -print -quit)"
+          if [ -z "$app_path" ]; then
+            echo 'No macOS app bundle found in dist/' >&2
+            exit 1
+          fi
+
+          codesign --verify --deep --strict --verbose=2 "$app_path"
+          xcrun stapler validate "$app_path"
+          spctl --assess --type execute --verbose=4 "$app_path"
+
+      # ad-hoc：不要求公证，但必须确认资源已封存，否则就是装完打不开的坏包。
+      - name: Verify ad-hoc bundle
+        if: steps.signing.outputs.notarize != 'true'
+        shell: bash
+        run: |
+          app_path="$(find dist -maxdepth 3 -type d -name '*.app' -print -quit)"
+          if [ -z "$app_path" ]; then
+            echo 'No macOS app bundle found in dist/' >&2
+            exit 1
+          fi
+
+          # --strict 会拒绝 macOS 13+ 上合法的 ad-hoc 签名，这里只用 --deep。
+          codesign --verify --deep "$app_path"
+          codesign -dv --verbose=4 "$app_path" 2>&1
+
+          if ! codesign -dv --verbose=4 "$app_path" 2>&1 | grep -q 'Sealed Resources'; then
+            echo 'macOS 产物缺少 Sealed Resources，签名不完整，安装后无法启动' >&2
+            exit 1
+          fi
+
+      - name: Verify macOS packages
+        shell: bash
+        run: |
+          shopt -s nullglob
+          dmg_packages=(dist/*-mac-"${{ matrix.arch }}".dmg)
+          zip_packages=(dist/*-mac-"${{ matrix.arch }}".zip)
+          if (( ${#dmg_packages[@]} != 1 || ${#zip_packages[@]} != 1 )); then
+            echo 'Expected one .dmg and one .zip for the built architecture' >&2
+            ls -la dist || true
+            exit 1
+          fi
+          if [ ! -f dist/latest-mac.yml ]; then
+            echo 'latest-mac.yml is missing' >&2
+            exit 1
+          fi
+
+      - name: Upload macOS packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: artifact-${{ matrix.os }}-${{ matrix.arch }}
+          path: |
+            dist/*.dmg
+            dist/*.zip
+            dist/latest-mac.yml
+            dist/*.blockmap
+          if-no-files-found: error

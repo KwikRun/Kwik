@@ -66,7 +66,7 @@ export function buildAfdianSelectPaymentMethodScript(method: 'wechat' | 'alipay'
 
 /**
  * 支付方式异步渲染脚本：展开“更多支付”后默认选中微信。
- * 仅操作爱发电收银台自身的 DOM，不读取或写入 ZTools 数据。
+ * 仅操作爱发电收银台自身的 DOM，不读取或写入 Kwik 数据。
  */
 export const AFDIAN_PAYMENT_SELECT_WECHAT_SCRIPT = buildAfdianSelectPaymentMethodScript('wechat')
 
