@@ -96,8 +96,8 @@ test('可以启动主窗口、打开内置设置插件并截图', async ({}, tes
     expect(isVisible).toBe(true)
 
     // 通过 Playwright Locator 驱动真实输入事件并校验渲染状态。
-    await searchInput.fill('ZTools E2E 可行性验证')
-    await expect(searchInput).toHaveValue('ZTools E2E 可行性验证')
+    await searchInput.fill('Kwik E2E 可行性验证')
+    await expect(searchInput).toHaveValue('Kwik E2E 可行性验证')
 
     const searchScreenshot = await page.screenshot({ path: searchScreenshotPath })
     await testInfo.attach('search-window', {

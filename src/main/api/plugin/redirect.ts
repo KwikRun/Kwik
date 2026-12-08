@@ -272,7 +272,7 @@ export class PluginRedirectAPI extends MainWindowClient {
   private showNotification(body: string): void {
     if (Notification.isSupported()) {
       new Notification({
-        title: 'ZTools',
+        title: 'Kwik',
         body: body
       }).show()
     }

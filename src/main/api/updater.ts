@@ -321,7 +321,7 @@ export class UpdaterAPI extends MainWindowClient {
     const error = '开发环境不支持升级'
     const options: Electron.MessageBoxOptions = {
       type: 'info',
-      title: 'ZTools',
+      title: 'Kwik',
       message: error,
       buttons: ['知道了'],
       defaultId: 0,

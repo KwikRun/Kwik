@@ -182,13 +182,13 @@ export interface AiModelChoice {
   temperature?: AiTemperatureCapability
 }
 
-/** ZTools Server 返回的官方模型思考档位。 */
+/** Kwik Server 返回的官方模型思考档位。 */
 export interface OfficialAiReasoningEffort {
   id: AiReasoningEffort
   label: string
 }
 
-/** ZTools Server 返回的单个官方模型。 */
+/** Kwik Server 返回的单个官方模型。 */
 export interface OfficialAiModel {
   id: string
   choiceId: string
@@ -223,7 +223,7 @@ export interface OfficialAiModel {
   }
 }
 
-/** ZTools Server 返回的官方模型目录。 */
+/** Kwik Server 返回的官方模型目录。 */
 export interface OfficialAiModelCatalog {
   provider: { id: string; name: string }
   models: OfficialAiModel[]
@@ -235,7 +235,7 @@ export interface OfficialAiProviderStatus {
   catalog: OfficialAiModelCatalog
 }
 
-/** 当前 ZTools 账号的官方 AI 积分。 */
+/** 当前 Kwik 账号的官方 AI 积分。 */
 export interface OfficialAiCreditAccount {
   balance: string
   totalRecharged: string

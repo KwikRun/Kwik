@@ -66,7 +66,7 @@ class ActivityHeartbeatService {
   }
 
   /**
-   * 向官方服务端提交当前设备的活跃心跳和 ZTools 版本。
+   * 向官方服务端提交当前设备的活跃心跳和 Kwik 版本。
    * @param config 当前同步账号配置；未登录时为 null
    * @returns 服务端返回的 HTTP 状态码。
    */

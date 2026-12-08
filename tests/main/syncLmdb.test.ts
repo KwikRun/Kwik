@@ -1,11 +1,11 @@
 /**
- * ZTools 同步系统集成测试（真实 LMDB）
+ * Kwik 同步系统集成测试（真实 LMDB）
  *
  * 使用真实 LmdbDatabase 实例，无 Electron 依赖
  * 测试完整链路：LMDB 写入 → Changelog → WebSocket 推送 → 服务端存储 → 拉取 → 应用到另一个 LMDB
  *
  * 运行方式:
- *   cd ZTools && pnpm vitest run tests/main/syncLmdb.test.ts
+ *   cd Kwik && pnpm vitest run tests/main/syncLmdb.test.ts
  */
 
 import { describe, it, expect, beforeAll, afterAll, afterEach, vi } from 'vitest'

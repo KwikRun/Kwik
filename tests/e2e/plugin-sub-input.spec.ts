@@ -212,7 +212,7 @@ async function hideHost(host: SearchHost): Promise<void> {
     .poll(() =>
       host.app.evaluate(({ BrowserWindow }) =>
         BrowserWindow.getAllWindows()
-          .find((window) => window.getTitle() === 'ZTools')
+          .find((window) => window.getTitle() === 'Kwik')
           ?.isVisible()
       )
     )

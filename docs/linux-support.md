@@ -1,6 +1,6 @@
 # Linux 支持说明
 
-ZTools 上游仅官方支持 macOS 与 Windows。本文记录 Linux 移植的实现方式与已知限制。
+Kwik 上游仅官方支持 macOS 与 Windows。本文记录 Linux 移植的实现方式与已知限制。
 
 验证环境：Ubuntu 26.04、GNOME 50.1、**Wayland** 会话、x86_64、Electron 41.4.0。
 

@@ -43,7 +43,7 @@ async function writeFullInstallInfo(context) {
 
   // 标记必须位于最终 Resources 目录中，并在正式签名前完成写入。
   const packageJson = require('../package.json')
-  const appId = 'top.z-tools'
+  const appId = 'run.kwik'
   let resourcesPath = ''
   let updater = ''
 
@@ -104,7 +104,7 @@ async function prunePlatformSpecificRuntimeFiles(context) {
       : path.join(context.appOutDir, 'resources')
   const unpackedPath = path.join(resourcesPath, 'app.asar.unpacked')
 
-  // ZTools 原生模块目前只提供 macOS 和 Windows 版本，Linux 不保留任何一个。
+  // kwik 原生模块目前只提供 macOS 和 Windows 版本，Linux 不保留任何一个。
   const nativePlatformDir = context.electronPlatformName === 'darwin' ? 'mac' : 'win'
   for (const platformDir of ['mac', 'win']) {
     if (context.electronPlatformName === 'linux' || platformDir !== nativePlatformDir) {

@@ -1,9 +1,9 @@
-appId: top.z-tools
-productName: ZTools
+appId: run.kwik
+productName: Kwik
 publish:
   provider: github
-  owner: ZToolsCenter
-  repo: ZTools
+  owner: KwikRun
+  repo: Kwik
 directories:
   buildResources: build
 files:
@@ -38,12 +38,12 @@ asarUnpack:
   - '**/node_modules/@img/**/*'
 fileAssociations:
   - ext: zpx
-    name: ZTools Plugin
-    description: ZTools Plugin Package
+    name: Kwik Plugin
+    description: Kwik Plugin Package
     role: Viewer
 win:
   compression: maximum
-  executableName: ZTools
+  executableName: Kwik
   artifactName: ${name}-${version}-${os}-${arch}.${ext}
   target:
     - target: nsis
@@ -86,16 +86,16 @@ linux:
     - AppImage
     - deb
     - rpm
-  maintainer: ZToolsCenter
+  maintainer: KwikRun
   category: Utility
-  # 固定可执行文件名，同时固定生成的 ztools.desktop 名称（package.json 的 desktopName 需一致）
-  executableName: ztools
+  # 固定可执行文件名，同时固定生成的 kwik.desktop 名称（package.json 的 desktopName 需一致）
+  executableName: kwik
   icon: build/icons
   synopsis: 高效可扩展的应用启动器与插件平台
-  description: ZTools 是一个高性能、可扩展的应用启动器与插件平台，支持拼音搜索、插件系统、剪贴板管理与主题定制。
+  description: Kwik 是一个高性能、可扩展的应用启动器与插件平台，支持拼音搜索、插件系统、剪贴板管理与主题定制。
   desktop:
     entry:
-      StartupWMClass: ZTools
+      StartupWMClass: Kwik
       StartupNotify: 'true'
 deb:
   # 托盘图标依赖 StatusNotifier/AppIndicator 宿主，GNOME 上由扩展提供

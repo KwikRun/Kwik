@@ -1130,7 +1130,7 @@ export class SyncAPI extends MainWindowClient {
   }
 
   /**
-   * 创建受控的独立窗口打开服务端签发的爱发电收银台，并隐藏 ZTools 主窗口。
+   * 创建受控的独立窗口打开服务端签发的爱发电收银台，并隐藏 Kwik 主窗口。
    * @param paymentUrl 服务端充值订单返回的收银台链接。
    * @returns 系统接受打开请求后结束的 Promise。
    * @throws 链接不符合固定爱发电收银台格式或系统无法打开链接时抛出错误。
@@ -1141,7 +1141,7 @@ export class SyncAPI extends MainWindowClient {
   }
 
   /**
-   * 关闭当前爱发电支付窗口，并恢复 ZTools 主窗口。
+   * 关闭当前爱发电支付窗口，并恢复 Kwik 主窗口。
    * @returns 无返回值；没有支付窗口时也会确保主窗口恢复显示
    */
   private closeAfdianPaymentWindow(): void {

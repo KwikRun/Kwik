@@ -1,0 +1,52 @@
+name: Setup build environment
+description: 写入发布版本号，并安装 pnpm、Python、Node 与全部依赖（调用方需先检出仓库）。
+
+inputs:
+  version:
+    description: 发布版本号，可带 v 前缀；留空时不改写 package.json。
+    required: false
+    default: ''
+  install-plugin-dependencies:
+    description: 是否安装设置插件独立锁文件中的依赖。
+    required: false
+    default: 'true'
+
+runs:
+  using: composite
+  steps:
+    # 检出仓库由调用方负责：本地 action 本身必须先检出才能被加载，这里再 checkout 永远执行不到。
+    # 版本落盘必须在安装依赖之前，后续 electron-builder 读取的是改写后的 package.json。
+    - name: Set package version
+      if: inputs.version != ''
+      shell: bash
+      env:
+        RELEASE_VERSION: ${{ inputs.version }}
+      run: |
+        node -e "const fs=require('fs'); const pkg=JSON.parse(fs.readFileSync('package.json','utf8')); pkg.version=String(process.env.RELEASE_VERSION).replace(/^v/,''); fs.writeFileSync('package.json', JSON.stringify(pkg,null,2)+'\n');"
+
+    - name: Install pnpm
+      uses: pnpm/action-setup@v4
+      with:
+        version: 10.33.0
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.10'
+
+    - name: Install Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 22
+        cache: 'pnpm'
+
+    - name: Install plugin dependencies
+      if: inputs.install-plugin-dependencies == 'true'
+      shell: bash
+      working-directory: internal-plugins/setting
+      # 设置插件使用独立锁文件，避免根 workspace 将安装重定向到主项目。
+      run: pnpm install --frozen-lockfile --ignore-workspace
+
+    - name: Install dependencies
+      shell: bash
+      run: pnpm install --frozen-lockfile

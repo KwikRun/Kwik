@@ -25,7 +25,7 @@ afterEach(() => {
   for (const root of tempRoots.splice(0)) cleanup(root)
 })
 
-describe('ZTools 3.0 storage routing', () => {
+describe('Kwik 3.0 storage routing', () => {
   it('notifies local document writes and deletes without adding sync changes', async () => {
     const manager = new StorageManager({ homeDir: makeTempRoot(), mapSize: 128 * 1024 * 1024 })
     const device = manager.getDeviceDb()
@@ -205,10 +205,10 @@ describe('ZTools 3.0 storage routing', () => {
   })
 })
 
-describe('ZTools 3.0 legacy import', () => {
+describe('Kwik 3.0 legacy import', () => {
   it('detects legacy lmdb only on first run before .ztools exists', () => {
     const homeDir = makeTempRoot()
-    const legacyUserDataPath = path.join(homeDir, 'Library', 'Application Support', 'ZTools')
+    const legacyUserDataPath = path.join(homeDir, 'Library', 'Application Support', 'Kwik')
     fs.mkdirSync(path.join(legacyUserDataPath, 'lmdb'), { recursive: true })
 
     const service = new LegacyImportService(new StorageManager({ homeDir, legacyUserDataPath }), {
@@ -471,7 +471,7 @@ describe('ZTools 3.0 legacy import', () => {
   })
 })
 
-describe('ZTools 3.0 default account import after login', () => {
+describe('Kwik 3.0 default account import after login', () => {
   it('prompts when default has data and imports it into first-time account db', () => {
     const homeDir = makeTempRoot()
     const manager = new StorageManager({ homeDir, mapSize: 128 * 1024 * 1024 })

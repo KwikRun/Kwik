@@ -10,7 +10,7 @@ export const OFFICIAL_ACCOUNT_DOCUMENT_ID = 'AUTH/official-account'
 const service = new CredentialSessionService(OFFICIAL_ACCOUNT_DOCUMENT_ID)
 
 /**
- * 读取设备级 ZTools 官方账号会话。
+ * 读取设备级 Kwik 官方账号会话。
  * @returns 官方账号凭据；未登录时返回 null。
  */
 export async function loadOfficialAccountSession(): Promise<CredentialSession | null> {
@@ -32,7 +32,7 @@ export async function loadOfficialAccountSession(): Promise<CredentialSession | 
 }
 
 /**
- * 同步读取设备级 ZTools 官方账号会话。
+ * 同步读取设备级 Kwik 官方账号会话。
  * @returns 官方账号凭据；未登录时返回 null。
  */
 export function loadOfficialAccountSessionSync(): CredentialSession | null {

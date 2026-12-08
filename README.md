@@ -1,16 +1,16 @@
-# ZTools
+# Kwik
 
 <div align="center">
 
-<img src="./.github/assets/icon.png" alt="ZTools Logo" width="120">
+<img src="./.github/assets/icon.png" alt="Kwik Logo" width="120">
 
-**A High-Performance, Extensible Application Launcher and Plugin Platform**
+**A High-Performance, Extensible Application Launcher and Plugin Platform，Fork From ZTools**
 
 _Open Source Implementation of uTools | Supports macOS and Windows_
 
-[![GitHub release](https://img.shields.io/github/v/release/lzx8589561/ZTools)](https://github.com/ZToolsCenter/ZTools/releases)
+[![GitHub release](https://img.shields.io/github/v/release/lzx8589561/ZTools)](https://github.com/KwikRun/Kwik/releases)
 [![License](https://img.shields.io/github/license/lzx8589561/ZTools)](./LICENSE)
-[![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-blue)](https://github.com/ZToolsCenter/ZTools)
+[![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-blue)](https://github.com/KwikRun/Kwik)
 
 English | [简体中文](./README_CN.md)
 
@@ -31,7 +31,7 @@ English | [简体中文](./README_CN.md)
 ## 📸 Preview
 
 <div align="center">
-  <img src="./.github/assets/demo.gif" alt="ZTools Demo" width="600">
+  <img src="./.github/assets/demo.gif" alt="Kwik Demo" width="600">
   <p><i>Quick launch and search functionality demo</i></p>
 </div>
 
@@ -68,17 +68,21 @@ English | [简体中文](./README_CN.md)
 
 #### Method 1: Download Pre-built Version (Recommended)
 
-Download the latest version from [Releases](https://github.com/ZToolsCenter/ZTools/releases):
+Download the latest version from [Releases](https://github.com/KwikRun/Kwik/releases):
 
-- **macOS**: `ztools-x.x.x.dmg` or `ZTools-x.x.x-arm64-mac.zip`
-- **Windows**: `ztools-x.x.x-setup.exe` or `ztools-x.x.x-win.zip`
+- **macOS**: `kwik-x.x.x.dmg` or `Kwik-x.x.x-arm64-mac.zip`
+- **Windows**: `kwik-x.x.x-setup.exe` or `kwik-x.x.x-win.zip`
 
 #### Method 2: Build from Source
 
 ```bash
 # Clone the repository
-git clone https://github.com/ZToolsCenter/ZTools.git
-cd ZTools
+git clone https://github.com/KwikRun/Kwik.git
+cd Kwik
+
+# install settings page dependencies
+cd internal-plugins/setting
+pnpm install --frozen-lockfile --ignore-workspace
 
 # Install dependencies
 pnpm install
@@ -102,7 +106,7 @@ pnpm build:linux:arm64 # Linux (arm64)
 
 ## 🧩 Plugin Development
 
-ZTools is a powerful and extensible plugin platform that enhances your productivity with custom plugins. With simple configuration, rich APIs, and cross-platform support, you can easily develop powerful plugins.
+Kwik is a powerful and extensible plugin platform that enhances your productivity with custom plugins. With simple configuration, rich APIs, and cross-platform support, you can easily develop powerful plugins.
 
 **Plugin System Features**:
 
@@ -111,7 +115,7 @@ ZTools is a powerful and extensible plugin platform that enhances your productiv
 - 🎯 **Flexible Commands** - Trigger your plugins using text, regex, or global hooks to adapt to any workflow
 - 🌍 **Cross-Platform** - Build once, run on Windows, macOS, and Linux with a consistent experience across all devices
 
-> 📖 **Full Documentation**: Visit [ZTools Developer Documentation](https://ztoolscenter.github.io/ZTools-doc/) for more details
+> 📖 **Full Documentation**: Visit [Kwik Developer Documentation](https://ztoolscenter.github.io/ZTools-doc/) for more details
 
 ## 🛠️ Tech Stack
 
@@ -128,7 +132,7 @@ ZTools is a powerful and extensible plugin platform that enhances your productiv
 ## 📁 Project Structure
 
 ```
-ztools/
+Kwik/
 ├── src/
 │   ├── main/              # Main process
 │   │   ├── api/          # IPC API modules
@@ -215,7 +219,7 @@ pnpm build:unpack       # Package without installer (for debugging)
 
 ## 🐛 Issue Reporting
 
-Having issues? Please report them in [Issues](https://github.com/ZToolsCenter/ZTools/issues).
+Having issues? Please report them in [Issues](https://github.com/KwikRun/Kwik/issues).
 
 When submitting an issue, please include:
 
@@ -230,6 +234,7 @@ This project is licensed under the [MIT License](./LICENSE).
 
 ## 💝 Acknowledgments
 
+- [ZTools](https://github.com/ZToolsCenter/ZTools) - Fork
 - [uTools](https://u.tools/) - Source of inspiration
 - [Electron](https://www.electronjs.org/) - Cross-platform desktop app framework
 - [Vue.js](https://vuejs.org/) - Progressive JavaScript framework

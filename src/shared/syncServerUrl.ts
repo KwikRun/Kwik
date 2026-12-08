@@ -3,8 +3,8 @@ declare const __ZTOOLS_OFFICIAL_SYNC_SERVER_URL__: string
 // 官方配置只接受 HTTP(S)；API 直接使用该地址，仅同步侧派生 WebSocket 地址。
 const configuredServerUrl =
   typeof __ZTOOLS_OFFICIAL_SYNC_SERVER_URL__ === 'string'
-    ? __ZTOOLS_OFFICIAL_SYNC_SERVER_URL__.trim() || 'https://z-tools.top'
-    : 'https://z-tools.top'
+    ? __ZTOOLS_OFFICIAL_SYNC_SERVER_URL__.trim() || 'http://dev.991788.xyz'
+    : 'http://dev.991788.xyz'
 export const OFFICIAL_SERVER_HTTP_URL = normalizeHttpServerUrl(configuredServerUrl)
 export const OFFICIAL_SYNC_SERVER_URL = normalizeSyncServerUrl(OFFICIAL_SERVER_HTTP_URL)
 // 3.2.0 使用过该官方域名，保留信任以便原 token 无感迁回主域名。
@@ -75,7 +75,7 @@ export function normalizeHttpServerUrl(input: string): string {
 }
 
 /**
- * 判断给定地址是否指向当前或受信任的历史 ZTools 官方同步服务。
+ * 判断给定地址是否指向当前或受信任的历史 Kwik 官方同步服务。
  * @param input 待判断的同步服务器地址。
  * @returns 地址规范化后命中官方服务迁移白名单时返回 true。
  */

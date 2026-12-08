@@ -142,7 +142,7 @@ async function measure() {
   const deviceDb = openZToolsLikeDb('device')
   await settle()
   let current = snapshot()
-  print('open one empty ZTools-like LMDB env', current, baseline, previous)
+  print('open one empty Kwik-like LMDB env', current, baseline, previous)
   previous = current
 
   writeSmallDocs(deviceDb, DOC_COUNT, 'device')
@@ -154,7 +154,7 @@ async function measure() {
   const accountDb = openZToolsLikeDb('account')
   await settle()
   current = snapshot()
-  print('open second empty ZTools-like LMDB env', current, baseline, previous)
+  print('open second empty Kwik-like LMDB env', current, baseline, previous)
   previous = current
 
   writeSmallDocs(accountDb, DOC_COUNT, 'account')

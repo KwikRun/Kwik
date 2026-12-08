@@ -80,9 +80,9 @@ export function getProcessedVersion() {
 // 生成下载URL
 export function getDownloadUrl(isDev, version) {
   if (isDev) {
-    return 'https://github.com/ZToolsCenter/ZTools/releases/download/dev'
+    return 'https://github.com/KwikRun/Kwik/releases/download/dev'
   } else {
-    return `https://github.com/ZToolsCenter/ZTools/releases/download/v${version}`
+    return `https://github.com/KwikRun/Kwik/releases/download/v${version}`
   }
 }
 
@@ -97,16 +97,16 @@ export function generateDownloadLinksMarkdown(downloadUrl, version, linuxDownloa
   let links = '\n\n---\n\n### 下载地址：\n\n'
 
   links += '#### Windows 10/11 (x64)：\n\n'
-  links += `- 安装版：[ZTools-${version}-win-x64-setup.exe](${downloadUrl}/ZTools-${version}-win-x64-setup.exe)\n`
-  links += `- 便携版：[ZTools-${version}-win-x64.zip](${downloadUrl}/ZTools-${version}-win-x64.zip)\n\n`
+  links += `- 安装版：[Kwik-${version}-win-x64-setup.exe](${downloadUrl}/Kwik-${version}-win-x64-setup.exe)\n`
+  links += `- 便携版：[Kwik-${version}-win-x64.zip](${downloadUrl}/Kwik-${version}-win-x64.zip)\n\n`
 
   links += '#### macOS 11+ (Apple Silicon)：\n\n'
-  links += `- DMG：[ZTools-${version}-mac-arm64.dmg](${downloadUrl}/ZTools-${version}-mac-arm64.dmg)\n`
-  links += `- ZIP：[ZTools-${version}-mac-arm64.zip](${downloadUrl}/ZTools-${version}-mac-arm64.zip)\n\n`
+  links += `- DMG：[Kwik-${version}-mac-arm64.dmg](${downloadUrl}/Kwik-${version}-mac-arm64.dmg)\n`
+  links += `- ZIP：[Kwik-${version}-mac-arm64.zip](${downloadUrl}/Kwik-${version}-mac-arm64.zip)\n\n`
 
   links += '#### macOS 10.13+ (Intel)：\n\n'
-  links += `- DMG：[ZTools-${version}-mac-x64.dmg](${downloadUrl}/ZTools-${version}-mac-x64.dmg)\n`
-  links += `- ZIP：[ZTools-${version}-mac-x64.zip](${downloadUrl}/ZTools-${version}-mac-x64.zip)\n`
+  links += `- DMG：[Kwik-${version}-mac-x64.dmg](${downloadUrl}/Kwik-${version}-mac-x64.dmg)\n`
+  links += `- ZIP：[Kwik-${version}-mac-x64.zip](${downloadUrl}/Kwik-${version}-mac-x64.zip)\n`
 
   // 从每个架构的发布产物生成对应的安装包和便携包链接。
   for (const { arch, installer, archive } of linuxDownloads) {

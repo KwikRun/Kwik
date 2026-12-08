@@ -1,5 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { LEGACY_OFFICIAL_SYNC_SERVER_URLS } from '../../src/shared/syncServerUrl'
+import {
+  LEGACY_OFFICIAL_SYNC_SERVER_URLS,
+  OFFICIAL_SYNC_SERVER_URL
+} from '../../src/shared/syncServerUrl'
 
 const mocks = vi.hoisted(() => ({
   docs: new Map<string, any>(),
@@ -56,7 +59,7 @@ describe('loadSyncProfile', () => {
     await expect(loadSyncProfile()).resolves.toEqual({
       provider: 'official',
       enabled: true,
-      serverUrl: 'wss://z-tools.top',
+      serverUrl: OFFICIAL_SYNC_SERVER_URL,
       syncInterval: 60,
       lastSyncTime: 123,
       deviceId: 'device-1'
@@ -104,7 +107,7 @@ describe('migrateLegacySyncConfig', () => {
     expect(mocks.docs.get('SYNC/profile')?.data).toEqual({
       provider: 'official',
       enabled: true,
-      serverUrl: 'wss://z-tools.top',
+      serverUrl: OFFICIAL_SYNC_SERVER_URL,
       syncInterval: 60,
       lastSyncTime: 123,
       deviceId: 'device-1'
@@ -163,7 +166,7 @@ describe('saveSyncProfile', () => {
       data: {
         provider: 'official',
         enabled: true,
-        serverUrl: 'wss://z-tools.top',
+        serverUrl: OFFICIAL_SYNC_SERVER_URL,
         syncInterval: 30,
         lastSyncTime: 123
       }

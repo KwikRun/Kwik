@@ -54,7 +54,7 @@ class AiModelsAPI {
   }
 
   /**
-   * 获取只读的 ZTools 官方模型及当前登录状态。
+   * 获取只读的 Kwik 官方模型及当前登录状态。
    * @returns 官方供应商状态
    */
   public async getOfficialProvider(): Promise<OfficialAiProviderStatus> {

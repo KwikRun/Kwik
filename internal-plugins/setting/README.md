@@ -1,6 +1,6 @@
 # Setting 内置插件（`internal-plugins/setting`）
 
-ZTools 的设置中心子项目，负责承载“通用设置、快捷键、插件管理、插件市场、同步、数据、调试、关于”等系统级配置页面。
+Kwik 的设置中心子项目，负责承载“通用设置、快捷键、插件管理、插件市场、同步、数据、调试、关于”等系统级配置页面。
 
 这是一个可独立开发和构建的前端插件工程，通过 `plugin.json` 接入宿主，并通过 `window.ztools` / `window.ztools.internal` 与桌面端能力通信。
 

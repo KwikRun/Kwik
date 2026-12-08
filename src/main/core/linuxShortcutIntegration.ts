@@ -101,7 +101,7 @@ function quoteCommandArg(value: string): string {
 
 /**
  * 生成系统快捷键调用的命令行。
- * @returns 启动同一 ZTools 实例的命令行。
+ * @returns 启动同一 Kwik 实例的命令行。
  */
 export function getToggleCommand(): string {
   // AppImage 下 execPath 指向随进程退出而失效的临时挂载点，改用 .AppImage 本体。
@@ -200,7 +200,7 @@ export function installGnomeShortcut(accelerator: string): {
     const bindingPath = `${CUSTOM_KEYBINDING_PATH_PREFIX}custom${findFreeSlot(existing)}/`
     const schemaWithPath = `${CUSTOM_KEYBINDING_SCHEMA}:${bindingPath}`
 
-    gsettings(['set', schemaWithPath, 'name', toGVariantString('ZTools')])
+    gsettings(['set', schemaWithPath, 'name', toGVariantString('Kwik')])
     gsettings(['set', schemaWithPath, 'command', toGVariantString(command)])
     gsettings(['set', schemaWithPath, 'binding', toGVariantString(binding)])
 
@@ -216,7 +216,7 @@ export function installGnomeShortcut(accelerator: string): {
 
     return {
       success: true,
-      message: `已把系统快捷键 ${binding} 绑定到 ZTools 的显示/隐藏。若未生效，请在「设置 → 键盘 → 自定义快捷键」中检查是否与其它快捷键冲突。`
+      message: `已把系统快捷键 ${binding} 绑定到 Kwik 的显示/隐藏。若未生效，请在「设置 → 键盘 → 自定义快捷键」中检查是否与其它快捷键冲突。`
     }
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error)

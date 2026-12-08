@@ -14,9 +14,9 @@ describe('syncServerUrl', () => {
     vi.resetModules()
   })
 
-  it('uses HTTPS directly and derives only the sync transport address', () => {
-    expect(OFFICIAL_SERVER_HTTP_URL).toBe('https://z-tools.top')
-    expect(OFFICIAL_SYNC_SERVER_URL).toBe('wss://z-tools.top')
+  it('uses the configured protocol and derives only the sync transport address', () => {
+    expect(OFFICIAL_SERVER_HTTP_URL).toBe('http://dev.991788.xyz')
+    expect(OFFICIAL_SYNC_SERVER_URL).toBe('ws://dev.991788.xyz')
   })
 
   it.each([
@@ -58,13 +58,17 @@ describe('syncServerUrl', () => {
   })
 
   it('recognizes the current and trusted legacy official service addresses', () => {
-    expect(isOfficialSyncServerUrl('https://z-tools.top/')).toBe(true)
+    // 当前官方地址由构建期常量决定，HTTP 形式也应被识别。
+    expect(isOfficialSyncServerUrl(OFFICIAL_SERVER_HTTP_URL)).toBe(true)
     expect(
       isOfficialSyncServerUrl(`${LEGACY_OFFICIAL_SYNC_SERVER_URLS[0].replace('wss:', 'https:')}/`)
     ).toBe(true)
     expect(isOfficialSyncServerUrl('z-tools.top')).toBe(false)
     expect(isOfficialSyncServerUrl(OFFICIAL_SYNC_SERVER_URL)).toBe(true)
     expect(isOfficialSyncServerUrl('https://private.example.com')).toBe(false)
+    // 上游 Kwik 域名不再是官方服务，避免旧账号出现"看似已登录"的假状态。
+    expect(isOfficialSyncServerUrl('https://z-tools.top/')).toBe(false)
+    expect(isOfficialSyncServerUrl('wss://z-tools.top')).toBe(false)
   })
 
   it('keeps existing local WS sessions recognized with an HTTP build setting', async () => {
